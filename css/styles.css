@@ -1,0 +1,414 @@
+/* Desarrollado por Hector Fernando Palacios Romero */
+
+/* Estilos generales del cuerpo */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    color: #333;
+}
+
+/* Encabezado principal */
+header.header {
+    background: linear-gradient(135deg, #003f8a, #0056b3);
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    overflow: hidden;
+}
+
+/* Animación sutil en mi fondo del encabezado */
+header.header::before {
+    content: "";
+    position: absolute;
+    top: -100px;
+    left: -100px;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    z-index: 0;
+    animation: floating 8s infinite ease-in-out;
+}
+
+header.header::after {
+    content: "";
+    position: absolute;
+    bottom: -100px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    z-index: 0;
+    animation: floating 10s infinite ease-in-out reverse;
+}
+
+/* Contenedor del logo y el texto */
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* Estilo del logo */
+.logo {
+    width: 100px;
+    margin-right: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Contenedor de texto */
+.header-text {
+    text-align: left;
+}
+
+/* Título principal */
+.header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Subtítulo */
+.subtitle {
+    margin-top: 10px;
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: #d0e8ff;
+}
+
+/* Animación de flotación */
+@keyframes floating {
+    0% {
+        transform: translate(0, 0);
+    }
+    50% {
+        transform: translate(20px, 20px);
+    }
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .logo {
+        margin-bottom: 20px;
+    }
+
+    .header h1 {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+}
+
+/* Contenedor principal */
+main {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Estilos de las secciones */
+.form-section, .horario-section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 30px;
+    border-radius: 10px; /* Bordes redondeados */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Sombra suave */
+}
+
+/* Titulos de las secciones */
+.form-section h2, .horario-section h2 {
+    margin-bottom: 20px;
+    color: #0056b3;
+}
+
+/* Estilos de las etiquetas */
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* Estilos de los campos de entrada */
+input[type="text"], input[type="time"], select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px; /* Bordes redondeados */
+    border: 1px solid #ccc;
+}
+
+/* Estilos de los botones generales */
+button {
+    margin-top: 20px;
+    padding: 12px 20px;
+    background-color: #0056b3;
+    color: white;
+    border: none;
+    border-radius: 5px; /* Bordes redondeados */
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* Efecto hover en botones */
+button:hover {
+    background-color: #004494;
+}
+
+/* Contenedor del boton de exportar todo */
+.export-all {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Contenedor para el campo de busqueda y boton de exportar en cada modulo */
+.search-export {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+/* Estilos del campo de busqueda */
+.search-export input {
+    width: 70%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+/* Estilos del boton de exportar por modulo */
+.search-export .exportBtn {
+    padding: 10px 15px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Efecto hover en el boton de exportar */
+.search-export .exportBtn:hover {
+    background-color: #218838;
+}
+
+/* Estilos de las tablas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Estilos del encabezado de la tabla */
+thead {
+    background-color: #0056b3;
+    color: white;
+}
+
+/* Estilos de las celdas de la tabla */
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+/* Tamaño de fuente en encabezados */
+th {
+    font-size: 16px;
+}
+
+/* Tamaño de fuente en celdas */
+td {
+    font-size: 15px;
+}
+
+/* Color de fondo alternativo para filas pares */
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Estilos de los botones de accion en la tabla */
+.actions button {
+    padding: 8px 12px;
+    font-size: 14px;
+    margin-right: 5px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    color: white;
+}
+
+/* Boton de editar */
+.actions .edit-btn {
+    background-color: #ffc107;
+}
+
+/* Efecto hover en boton de editar */
+.actions .edit-btn:hover {
+    background-color: #e0a800;
+}
+
+/* Boton de eliminar */
+.actions .delete-btn {
+    background-color: #dc3545;
+}
+
+/* Efecto hover en boton de eliminar */
+.actions .delete-btn:hover {
+    background-color: #c82333;
+}
+
+/* Estilos del pie de página */
+
+.footer {
+    background: linear-gradient(135deg, #00274d, #00509e);
+    color: #ffffff;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 50px;
+    border-radius: 15px 15px 0 0;
+    box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.15);
+    font-size: 0.95rem;
+    font-family: 'Roboto', sans-serif;
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.footer p {
+    margin: 10px 0;
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+/* Estilo de los enlaces del footer */
+.footer-link {
+    color: #ffd700;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 10px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    font-size: 1rem;
+}
+
+.footer-link i {
+    margin-right: 8px;
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+}
+
+.footer-link:hover {
+    color: #ffffff;
+}
+
+.footer-link:hover i {
+    transform: scale(1.2);
+}
+
+/* Sombra animada en el fondo del footer */
+.footer::before {
+    content: "";
+    position: absolute;
+    top: -50px;
+    left: -50px;
+    width: 150px;
+    height: 150px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    z-index: 1;
+    animation: pulse 6s infinite ease-in-out;
+}
+
+.footer::after {
+    content: "";
+    position: absolute;
+    bottom: -50px;
+    right: -50px;
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    z-index: 1;
+    animation: pulse 8s infinite ease-in-out reverse;
+}
+
+/* Animación de pulsación */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.3);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .footer p {
+        font-size: 0.9rem;
+    }
+
+    .footer-link {
+        font-size: 0.9rem;
+    }
+}
+
+
+/* Estilos responsivos para pantallas pequeñas */
+@media (max-width: 768px) {
+    /* Ajuste de la disposicion del encabezado */
+    .header-container {
+        flex-direction: column;
+    }
+
+    .logo {
+        margin-bottom: 10px;
+    }
+
+    /* Ajuste en el contenedor de busqueda y exportar */
+    .search-export {
+        flex-direction: column;
+    }
+
+    .search-export input, .search-export .exportBtn {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}
+
+
+
+
+

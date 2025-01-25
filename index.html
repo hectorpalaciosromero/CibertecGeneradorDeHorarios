@@ -1,0 +1,170 @@
+<!-- Proyecto desarrollado por Hector Fernando Palacios Romero-->
+<!-- Publicado repositorio GitHub 25-01-2025 -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Genera tu Horario en - Cibertec</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+</head>
+<body>
+
+    <!-- Encabezado de mi pagina -->
+    <header class="header">
+        <div class="header-container">
+            <!-- Logo de Cibertec -->
+            <img src="img/logo_cibertec.png" alt="Logo Cibertec" class="logo">
+            <div class="header-text">
+                <h1>Genera tu Horario en Cibertec</h1>
+                <p class="subtitle">Organiza tus horarios de manera rápida y eficiente</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenedor principal del contenido -->
+    <main>
+
+        <!-- Seccion del formulario para añadir horarios -->
+        <section class="form-section">
+            <h2>Generar Horario</h2>
+            <form id="horarioForm">
+                <!-- Campo para el nombre del curso -->
+                <label for="nombreCurso">Nombre del curso:</label>
+                <input type="text" id="nombreCurso" name="nombreCurso" required>
+
+                <!-- Seleccion del modulo -->
+                <label for="modulo">Módulo:</label>
+                <select id="modulo" name="modulo" required>
+                    <option value="" disabled selected>Seleccione un módulo</option>
+                    <option value="Primer Módulo">Primer Módulo</option>
+                    <option value="Segundo Módulo">Segundo Módulo</option>
+                </select>
+
+                <!-- Selección del dia de la semana -->
+                <label for="diaSemana">Día de la semana:</label>
+                <select id="diaSemana" name="diaSemana" required>
+                    <option value="" disabled selected>Seleccione un día</option>
+                    <option value="Lunes">Lunes</option>
+                    <option value="Martes">Martes</option>
+                    <option value="Miércoles">Miércoles</option>
+                    <option value="Jueves">Jueves</option>
+                    <option value="Viernes">Viernes</option>
+                    <option value="Sábado">Sábado</option>
+                </select>
+
+                <!-- Campo para la hora de inicio -->
+                <label for="horaInicio">Hora de inicio:</label>
+                <input type="time" id="horaInicio" name="horaInicio" required>
+
+                <!-- Campo para la hora de fin -->
+                <label for="horaFin">Hora de fin:</label>
+                <input type="time" id="horaFin" name="horaFin" required>
+
+                <!-- Boton para añadir el horario -->
+                <button type="submit">Añadir al Horario</button>
+            </form>
+        </section>
+
+        <!-- Boton para exportar todo el horario a PDF -->
+        <div class="export-all">
+            <button id="exportAllBtn">Exportar Todo a PDF</button>
+        </div>
+
+        <!-- Seccion para el horario del primer modulo -->
+        <section class="horario-section">
+            <h2>Horario Primer Módulo</h2>
+            <!-- Contenedor para el campo de busqueda y boton de exportar -->
+            <div class="search-export">
+                <!-- Campo de busqueda para el primer modulo -->
+                <input type="text" id="searchInput1" placeholder="Buscar en Primer Módulo...">
+                <!-- Boton para exportar el primer modulo a PDF -->
+                <button class="exportBtn" data-modulo="Primer Módulo">Exportar Primer Módulo a PDF</button>
+            </div>
+            <!-- Tabla para mostrar los horarios del primer modulo -->
+            <table id="horarioTable1">
+                <thead>
+                    <tr>
+                        <th>Curso</th>
+                        <th>Día</th>
+                        <th>Hora de Inicio</th>
+                        <th>Hora de Fin</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Las entradas del Primer Modulo se insertaran aqui -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Seccion para el horario del segundo modulo -->
+        <section class="horario-section">
+            <h2>Horario Segundo Módulo</h2>
+            <!-- Contenedor para el campo de búsqueda y boton de exportar -->
+            <div class="search-export">
+                <!-- Campo de busqueda para el segundo modulo -->
+                <input type="text" id="searchInput2" placeholder="Buscar en Segundo Módulo...">
+                <!-- Boton para exportar el segundo modulo a PDF -->
+                <button class="exportBtn" data-modulo="Segundo Módulo">Exportar Segundo Módulo a PDF</button>
+            </div>
+            <!-- Tabla para mostrar los horarios del segundo modulo -->
+            <table id="horarioTable2">
+                <thead>
+                    <tr>
+                        <th>Curso</th>
+                        <th>Día</th>
+                        <th>Hora de Inicio</th>
+                        <th>Hora de Fin</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Las entradas del Segundo Modulo se insertarán aqui -->
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <!-- Pie de mi pagina -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p>© 2024 Hector Fernando Palacios Romero. TODOS LOS DERECHOS RESERVADOS</p>
+            <p>
+                <a href="https://www.linkedin.com/in/hectorpalaciosromero/" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="footer-link">
+                    <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+                |
+                <a href="https://github.com/hectorpalaciosromero" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="footer-link">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+                |
+                <a href="mailto:hectorfernandopalaciosromero@cibertec.edu.pe?subject=Consulta&body=Hola,%20quisiera%20más%20información." 
+                   class="footer-link">
+                    <i class="fas fa-envelope"></i> Contacto
+                </a>
+            </p>
+        </div>
+    </footer>
+        
+    <!-- Mis enlaces a las librerías jsPDF y AutoTable para exportar a PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.24/jspdf.plugin.autotable.min.js"></script>
+    <!-- Enlace al archivo JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+</html>
+
+
+
+
+
