@@ -178,10 +178,61 @@ button:hover {
     background-color: #004494;
 }
 
-/* Contenedor del boton de exportar todo */
+/* Contenedor del botón de exportar */
 .export-all {
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 40px;
+}
+
+/* Botón de exportar todo */
+.btn-export-all {
+    background: linear-gradient(135deg, #ff6b6b, #f94d4d);
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Hover y enfoque del botón */
+.btn-export-all:hover {
+    background: linear-gradient(135deg, #f94d4d, #ff3b3b);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    transform: translateY(-3px);
+}
+
+.btn-export-all:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Icono del botón */
+.btn-export-all i {
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.btn-export-all:hover i {
+    transform: scale(1.2);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .btn-export-all {
+        font-size: 1rem;
+        padding: 12px 20px;
+    }
+
+    .btn-export-all i {
+        font-size: 1.2rem;
+    }
 }
 
 /* Contenedor para el campo de busqueda y boton de exportar en cada modulo */
